@@ -1,0 +1,9 @@
+resources/js/components/ui/*
+resources/views/mail/*
+vendor
+node_modules
+public/build
+storage
+bootstrap/cache
+*.min.js
+*.min.css
