@@ -1,0 +1,39 @@
+models:
+  Departmen:
+    table: departemens
+    name: string
+    code: string unique
+    relationships:
+      hasMany: Machine
+
+  Machine:
+    table: machines
+    department_id: id foreign:departemens
+    machine_name: string
+    machine_code: string unique
+    location: string
+    status: string
+    relationships:
+      belongsTo: Departmen
+      hasMany: MaintenanceRequest
+
+  MaintenanceRequest:
+    table: maintenance_requests
+    machine_id: id foreign:machines
+    title: string
+    description: text
+    priority: enum:low,medium,high
+    status: enum:open,in_progress,done,rejected default:open
+    reported_by: string
+    reported_at: datetime
+    finished_at: datetime nullable
+    relationships:
+      belongsTo: Machine
+
+controllers:
+  Departmen:
+    resource: true
+  Machine:
+    resource: true
+  MaintenanceRequest:
+    resource: true
